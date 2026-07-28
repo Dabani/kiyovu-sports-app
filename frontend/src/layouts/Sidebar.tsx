@@ -27,6 +27,13 @@ const NAV_GROUPS: NavGroup[] = [
     items: [{ label: 'Dashboard', path: '/dashboard', icon: <IconLayoutDashboard size={18} /> }],
   },
   {
+    label: 'Administration',
+    items: [
+      { label: 'Users', path: '/admin/users', icon: <IconUsers size={18} />, permission: 'M01.view' },
+      { label: 'System Settings', path: '/admin/settings', icon: <IconSettings size={18} />, permission: 'M39.view' },
+    ],
+  },
+  {
     label: 'Governance',
     items: [
       { label: 'Members', path: '/governance/members', icon: <IconUsers size={18} />, permission: 'M02.view' },
@@ -49,12 +56,6 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Disciplinary', path: '/compliance/disciplinary', icon: <IconGavel size={18} />, permission: 'M35.view' },
       { label: 'Safeguarding', path: '/compliance/safeguarding', icon: <IconShieldCheck size={18} />, permission: 'M33.view' },
-    ],
-  },
-  {
-    label: 'Administration',
-    items: [
-      { label: 'System Settings', path: '/admin/settings', icon: <IconSettings size={18} />, permission: 'M39.view' },
     ],
   },
 ];

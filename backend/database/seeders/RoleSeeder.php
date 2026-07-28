@@ -49,19 +49,22 @@ class RoleSeeder extends Seeder
             BaseRole::updateOrCreate(['code' => $role['code']], $role);
         }
 
-        // --- Modules (§3 of architecture plan — M01 shown; M02+ seeded by
-        // their own bundle's seeder as each module ships) -------------------
-        $module = Module::updateOrCreate(
-            ['code' => 'M01'],
-            ['name_en' => 'Identity & Access', 'icon' => 'IconUsers', 'route_path' => '/admin/users', 'sort_order' => 1]
-        );
+        // --- Modules (§3 of architecture plan — M01/M39 shown here; M02+
+        // are seeded by their own bundle's seeder as each module ships) -----
+        $modules = [
+            ['code' => 'M01', 'name_en' => 'Identity & Access', 'icon' => 'IconUsers', 'route_path' => '/admin/users', 'sort_order' => 1],
+            ['code' => 'M39', 'name_en' => 'System Settings', 'icon' => 'IconSettings', 'route_path' => '/admin/settings', 'sort_order' => 39],
+        ];
 
-        // --- Permissions for M01 --------------------------------------------
-        foreach (['view', 'create', 'edit', 'delete', 'export'] as $action) {
-            Permission::updateOrCreate(
-                ['code' => "{$module->code}.{$action}"],
-                ['module_id' => $module->id, 'action' => $action]
-            );
+        foreach ($modules as $moduleData) {
+            $module = Module::updateOrCreate(['code' => $moduleData['code']], $moduleData);
+
+            foreach (['view', 'create', 'edit', 'delete', 'export'] as $action) {
+                Permission::updateOrCreate(
+                    ['code' => "{$module->code}.{$action}"],
+                    ['module_id' => $module->id, 'action' => $action]
+                );
+            }
         }
 
         // Super Admin gets every permission that exists, always (computed at
@@ -69,5 +72,14 @@ class RoleSeeder extends Seeder
         // explicit grant keeps the model uniform and auditable).
         $superAdmin = BaseRole::where('code', 'super_admin')->first();
         $superAdmin->permissions()->sync(Permission::pluck('id'));
+
+        // Executive and Personnel base roles get read/export access to
+        // Identity & Access by default (they need to see the member/staff
+        // directory); System Settings stays Super-Admin-only until a
+        // position grants it explicitly (§2.2).
+        $viewExportPermissionIds = Permission::whereIn('code', ['M01.view', 'M01.export'])->pluck('id');
+        foreach (['executive', 'personnel'] as $roleCode) {
+            BaseRole::where('code', $roleCode)->first()?->permissions()->sync($viewExportPermissionIds);
+        }
     }
 }
