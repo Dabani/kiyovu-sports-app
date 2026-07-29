@@ -59,6 +59,71 @@ class NotificationSeeder extends Seeder
                 'subject' => null,
                 'body' => 'Kiyovu Sports: new registration - {{new_user_full_name}} ({{new_user_phone}}). Please review.',
             ],
+            [
+                'event_code' => 'membership_application_approved',
+                'notification_channel_id' => $emailChannel->id,
+                'subject' => 'Your Kiyovu Sports membership application has been approved',
+                'body' => '<p>Dear {{full_name}},</p><p>Congratulations — your membership application has been approved. '
+                    .'Your membership number is <strong>{{membership_number}}</strong>.</p>',
+            ],
+            [
+                'event_code' => 'membership_application_approved',
+                'notification_channel_id' => $smsChannel->id,
+                'subject' => null,
+                'body' => 'Kiyovu Sports: congratulations {{full_name}}, your membership {{membership_number}} is approved.',
+            ],
+            [
+                'event_code' => 'membership_application_rejected',
+                'notification_channel_id' => $emailChannel->id,
+                'subject' => 'Update on your Kiyovu Sports membership application',
+                'body' => '<p>Dear {{full_name}},</p><p>After review, your membership application was not approved at this time. '
+                    .'Please contact the Club Secretary for details.</p>',
+            ],
+            [
+                'event_code' => 'membership_application_rejected',
+                'notification_channel_id' => $smsChannel->id,
+                'subject' => null,
+                'body' => 'Kiyovu Sports: your membership application was not approved. Contact the Club Secretary for details.',
+            ],
+            [
+                'event_code' => 'honorary_membership_conferred',
+                'notification_channel_id' => $emailChannel->id,
+                'subject' => 'Honorary Membership — Kiyovu Sports',
+                'body' => '<p>Dear {{full_name}},</p><p>It is our honor to confer Honorary Membership of Kiyovu Sports upon you '
+                    .'in recognition of your contribution.</p>',
+            ],
+            [
+                'event_code' => 'honorary_membership_conferred',
+                'notification_channel_id' => $smsChannel->id,
+                'subject' => null,
+                'body' => 'Kiyovu Sports: congratulations {{full_name}}, you have been conferred Honorary Membership.',
+            ],
+            [
+                'event_code' => 'cro_case_decided',
+                'notification_channel_id' => $emailChannel->id,
+                'subject' => 'Decision issued — Case {{case_number}}',
+                'body' => '<p>Dear {{full_name}},</p><p>A decision has been issued on case {{case_number}} by the Conflict '
+                    .'Resolution Organ. Please log in to view the details.</p>',
+            ],
+            [
+                'event_code' => 'cro_case_decided',
+                'notification_channel_id' => $smsChannel->id,
+                'subject' => null,
+                'body' => 'Kiyovu Sports: a decision has been issued on case {{case_number}}. Please log in for details.',
+            ],
+            [
+                'event_code' => 'election_won',
+                'notification_channel_id' => $emailChannel->id,
+                'subject' => 'Election results — Kiyovu Sports',
+                'body' => '<p>Dear {{full_name}},</p><p>Congratulations — you have been elected to the position of '
+                    .'{{position_title}}.</p>',
+            ],
+            [
+                'event_code' => 'election_won',
+                'notification_channel_id' => $smsChannel->id,
+                'subject' => null,
+                'body' => 'Kiyovu Sports: congratulations {{full_name}}, you have been elected {{position_title}}.',
+            ],
         ];
 
         foreach ($templates as $template) {

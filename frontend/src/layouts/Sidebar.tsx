@@ -1,7 +1,9 @@
 import { NavLink, Stack, Text, Divider, ScrollArea } from '@mantine/core';
 import {
   IconLayoutDashboard, IconUsers, IconBuildingBank, IconGavel,
-  IconShieldCheck, IconBallFootball, IconSettings,
+  IconShieldCheck, IconBallFootball, IconSettings, IconId, IconAward,
+  IconUsersGroup, IconBriefcase, IconClipboardCheck, IconScale,
+  IconFileText, IconCheckbox,
 } from '@tabler/icons-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext';
@@ -37,6 +39,16 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Governance',
     items: [
       { label: 'Members', path: '/governance/members', icon: <IconUsers size={18} />, permission: 'M02.view' },
+      { label: 'Membership Applications', path: '/governance/membership-applications', icon: <IconId size={18} />, permission: 'M02.view' },
+      { label: 'Honorary Membership', path: '/governance/honorary', icon: <IconAward size={18} />, permission: 'M03.view' },
+      { label: 'General Assembly', path: '/governance/general-assembly', icon: <IconUsersGroup size={18} />, permission: 'M04.view' },
+      { label: 'Board of Directors', path: '/governance/board', icon: <IconGavel size={18} />, permission: 'M05.view' },
+      { label: 'Executive Organ', path: '/governance/executive', icon: <IconBriefcase size={18} />, permission: 'M06.view' },
+      { label: 'Audit Organ', path: '/governance/audit', icon: <IconClipboardCheck size={18} />, permission: 'M07.view' },
+      { label: 'Conflict Resolution', path: '/governance/conflict-resolution', icon: <IconScale size={18} />, permission: 'M08.view' },
+      { label: 'Commissions', path: '/governance/commissions', icon: <IconUsersGroup size={18} />, permission: 'M09.view' },
+      { label: 'Legal Commission', path: '/governance/legal', icon: <IconFileText size={18} />, permission: 'M10.view' },
+      { label: 'Elections', path: '/governance/elections', icon: <IconCheckbox size={18} />, permission: 'M11.view' },
     ],
   },
   {

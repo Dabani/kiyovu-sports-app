@@ -15,22 +15,10 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
     protected $fillable = [
-        'first_name',
-        'last_name',
-        'phone',
-        'email',
-        'password',
-        'national_id',
-        'date_of_birth',
-        'gender_id',
-        'base_role_id',
-        'district_id',
-        'sector',
-        'cell',
-        'village',
-        'account_status_id',
-        'preferred_language_id',
-        'profile_photo_path',
+        'first_name', 'last_name', 'phone', 'email', 'password',
+        'national_id', 'date_of_birth', 'gender_id', 'base_role_id',
+        'district_id', 'sector', 'cell', 'village',
+        'account_status_id', 'preferred_language_id', 'profile_photo_path',
     ];
 
     protected $hidden = ['password', 'remember_token'];
@@ -80,9 +68,9 @@ class User extends Authenticatable
     public function activePositions(): HasMany
     {
         return $this->positions()
-            ->whereHas('status', fn($q) => $q->where('code', 'active'))
+            ->whereHas('status', fn ($q) => $q->where('code', 'active'))
             ->where('start_date', '<=', now())
-            ->where(fn($q) => $q->whereNull('end_date')->orWhere('end_date', '>=', now()));
+            ->where(fn ($q) => $q->whereNull('end_date')->orWhere('end_date', '>=', now()));
     }
 
     public function permissionOverrides(): HasMany
@@ -100,10 +88,8 @@ class User extends Authenticatable
     public static function findForLogin(string $identifier): ?self
     {
         return static::query()
-            ->where(function ($query) use ($identifier) {
-                $query->where('phone', $identifier)
-                    ->orWhere('email', $identifier);
-            })
+            ->where('phone', $identifier)
+            ->orWhere('email', $identifier)
             ->first();
     }
 
